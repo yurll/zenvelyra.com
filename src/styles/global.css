@@ -276,26 +276,29 @@ a:hover {
 }
 
 .hero__media {
-  display: flex;
   justify-content: center;
 }
 
-/* Reserves the screenshot's footprint on wide screens only. Never shown on mobile. */
-.hero__media--placeholder {
+/* Real app screenshot: plain image, no device frame. Hero media is desktop-only. */
+.screenshot {
+  width: 100%;
+  height: auto;
+  border: var(--border-width) solid var(--color-border);
+  border-radius: var(--radius-md);
+  box-shadow: 0 2px 8px rgb(16 44 66 / 8%);
+}
+
+.hero__media {
   display: none;
 }
 
 @media (min-width: 60rem) {
-  .hero__media--placeholder {
+  .hero__media {
     display: flex;
   }
 
-  .hero__media--placeholder::before {
-    content: "";
-    width: min(100%, 16rem);
-    aspect-ratio: 9 / 19.5;
-    background: var(--color-primary-soft);
-    border-radius: var(--radius-lg);
+  .hero__media .screenshot {
+    width: min(100%, 18rem);
   }
 }
 

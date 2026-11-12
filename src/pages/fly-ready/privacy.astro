@@ -1,6 +1,23 @@
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
-import { flyReady } from "../../data/site";
+import { flyReady, routes } from "../../data/site";
+
+// Source: published Fly Ready policy (fly-ready-public/docs/index.html), last updated 6 October 2026.
+const toc = [
+  { id: "developer", label: "Developer" },
+  { id: "summary", label: "Summary" },
+  { id: "information-you-provide", label: "Information you provide" },
+  { id: "smart-ticket-import", label: "Smart Ticket Import" },
+  { id: "permissions", label: "Permissions Fly Ready uses" },
+  { id: "storage-and-deletion", label: "Data storage, backup, and deletion" },
+  { id: "third-party", label: "Third-party apps and websites" },
+  { id: "children", label: "Children's privacy" },
+  { id: "your-rights", label: "Your rights and choices" },
+  { id: "security", label: "Security" },
+  { id: "changes", label: "Changes to this policy" },
+  { id: "contact", label: "Contact" },
+];
+const contactEmail = flyReady.supportEmail;
 ---
 
 <BaseLayout
@@ -8,22 +25,331 @@ import { flyReady } from "../../data/site";
   description={`Privacy policy for the ${flyReady.name} app.`}
 >
   <div class="container section">
-    <article class="prose">
-      <h1>{flyReady.name} privacy policy</h1>
-
-      <div class="placeholder" role="note">
-        <p>
-          <strong>Pending migration.</strong> The existing published
-          {flyReady.name} privacy policy is being moved to this page and
-          reviewed. Until that is complete, this page does not contain the
-          policy text.
+    <article class="legal">
+      <header>
+        <h1>{flyReady.name} privacy policy</h1>
+        <p class="muted small">
+          Effective date: 16 August 2026 · Last updated: 6 October 2026
         </p>
-      </div>
+      </header>
 
-      <p>
-        Questions about privacy in {flyReady.name}:
-        <a href={`mailto:${flyReady.supportEmail}`}>{flyReady.supportEmail}</a>
-      </p>
+      <section aria-labelledby="in-short">
+        <h2 id="in-short">In short</h2>
+        <ul>
+          <li>
+            Fly Ready does not require an account and has no backend server.
+          </li>
+          <li>
+            Your trips, reminders, checklist progress, and imported documents
+            stay on your device.
+          </li>
+          <li>
+            Fly Ready does not use advertising SDKs, analytics SDKs, or the
+            advertising ID.
+          </li>
+          <li>Fly Ready never collects your airline login credentials.</li>
+          <li>You can delete all local app data at any time from Settings.</li>
+        </ul>
+      </section>
+
+      <nav aria-label="On this page" class="legal__toc">
+        <h2 class="legal__toc-title">On this page</h2>
+        <ol>
+          {toc.map((item) => (
+            <li>
+              <a href={`#${item.id}`}>{item.label}</a>
+            </li>
+          ))}
+        </ol>
+      </nav>
+
+      <section id="developer" aria-labelledby="developer-title">
+        <h2 id="developer-title">Developer</h2>
+        <p>
+          Yurii Bohdan
+          <br />
+          Contact: <a href={`mailto:${contactEmail}`}>{contactEmail}</a>
+        </p>
+      </section>
+
+      <section id="summary" aria-labelledby="summary-title">
+        <h2 id="summary-title">Summary</h2>
+        <p>
+          Fly Ready is a local-first Android app that helps travelers manage
+          flight details, check-in reminders, boarding pass files, and
+          pre-flight checklists for low-cost airlines.
+        </p>
+        <p>
+          Fly Ready does not require an account, does not use a backend server,
+          and does not collect, transmit, or sell any personal data to the
+          developer or to any third party. Fly Ready does not use advertising
+          SDKs or analytics SDKs, and does not use or access the Android
+          advertising ID.
+        </p>
+      </section>
+
+      <section
+        id="information-you-provide"
+        aria-labelledby="information-you-provide-title"
+      >
+        <h2 id="information-you-provide-title">Information you provide</h2>
+        <p>
+          Everything you enter into Fly Ready is stored{" "}
+          <strong>only on your device</strong>, inside the app's private
+          storage. This includes:
+        </p>
+        <ul>
+          <li>
+            Flight details you enter manually (airline, route, departure
+            date/time, time zone, flight number)
+          </li>
+          <li>Booking references you choose to enter</li>
+          <li>Whether you purchased a seat for a flight</li>
+          <li>Reminder settings and preferences you configure</li>
+          <li>Checklist progress for each trip</li>
+          <li>
+            Boarding passes or travel documents (PDF, JPG, PNG, or WebP files)
+            that you choose to import into the app
+          </li>
+        </ul>
+        <p>
+          None of this information is sent to the developer, to Fly Ready's own
+          servers (Fly Ready has none), or to any third party. Fly Ready has no
+          backend and does not sync data between devices or accounts.
+        </p>
+        <p>
+          Fly Ready does not collect and does not ask you for airline account
+          credentials, passwords, or payment information.
+        </p>
+      </section>
+
+      <section
+        id="smart-ticket-import"
+        aria-labelledby="smart-ticket-import-title"
+      >
+        <h2 id="smart-ticket-import-title">Smart Ticket Import</h2>
+        <p>
+          When you choose a PDF ticket or itinerary for import, Fly Ready
+          processes the file locally on your device to extract flight
+          information. The PDF and extracted text are not uploaded to Fly Ready
+          or to a backend service. Extracted flight information is saved locally
+          only after you review and save the trip. The source PDF is not
+          automatically stored as a travel document.
+        </p>
+      </section>
+
+      <section id="permissions" aria-labelledby="permissions-title">
+        <h2 id="permissions-title">Permissions Fly Ready uses</h2>
+        <ul>
+          <li>
+            <strong>Notifications (POST_NOTIFICATIONS)</strong> — used only to
+            deliver local check-in and travel reminders that you configure
+            inside the app. These notifications are scheduled and delivered
+            entirely on your device; no data leaves your device to enable this
+            feature. If notifications are disabled, reminders will not be shown,
+            but the rest of the app continues to work.
+          </li>
+          <li>
+            <strong>File access for imported documents</strong> — you choose to
+            import a boarding pass or travel document, Fly Ready lets you select
+            a file using Android's system file picker and copies only the
+            selected file into app-private storage. When you explicitly choose
+            to open a stored document in another app, Android may grant that
+            selected app temporary access to the document.
+          </li>
+        </ul>
+        <p>
+          Fly Ready does not request location, contacts, camera, microphone,
+          SMS, or call-log permissions.
+        </p>
+      </section>
+
+      <section
+        id="storage-and-deletion"
+        aria-labelledby="storage-and-deletion-title"
+      >
+        <h2 id="storage-and-deletion-title">
+          Data storage, backup, and deletion
+        </h2>
+        <ul>
+          <li>
+            All app data (trips, reminders, checklist progress, and imported
+            documents) is stored locally in app-private storage on your device.
+          </li>
+          <li>
+            Android system backup is disabled for Fly Ready, and backup rules
+            explicitly exclude Fly Ready's local database, shared preferences,
+            and internal files. Your Fly Ready data is not included in Android
+            device backups.
+          </li>
+          <li>
+            You can permanently delete all local Fly Ready data at any time from{" "}
+            <strong>Settings → Local data → Delete all local data</strong>. This
+            action cannot be undone.
+          </li>
+          <li>
+            Uninstalling the app removes its app-private data according to
+            standard Android platform behavior.
+          </li>
+        </ul>
+      </section>
+
+      <section id="third-party" aria-labelledby="third-party-title">
+        <h2 id="third-party-title">Third-party apps and websites</h2>
+        <p>
+          Fly Ready can open the official Ryanair or Wizz Air app or website so
+          you can complete check-in or other airline actions directly with the
+          airline. Fly Ready does not perform automatic check-in, does not
+          scrape airline websites, and does not access or store your airline
+          account credentials.
+        </p>
+        <p>
+          Once you leave Fly Ready to use an airline's app or website, your
+          interaction with that app or website is governed by the airline's own
+          privacy policy and terms of service, which Fly Ready does not control
+          and is not responsible for.
+        </p>
+        <p>
+          Fly Ready is not affiliated with Ryanair, Wizz Air, or any airline.
+          Airline rules, check-in windows, and baggage policies can change at
+          any time. Always confirm check-in, baggage, and document requirements
+          directly with the airline through its official app, website, or
+          airport staff.
+        </p>
+      </section>
+
+      <section id="children" aria-labelledby="children-title">
+        <h2 id="children-title">Children's privacy</h2>
+        <p>
+          Fly Ready is not directed at children and is not intended for use by
+          children. Fly Ready does not knowingly collect personal information
+          from anyone, including children. If you believe a child has provided
+          personal information through this app, contact us using the details
+          below so we can assist; because Fly Ready stores data only on-device
+          and has no backend, the developer typically has no way to access or
+          view that data directly.
+        </p>
+      </section>
+
+      <section id="your-rights" aria-labelledby="your-rights-title">
+        <h2 id="your-rights-title">Your rights and choices</h2>
+        <p>
+          Because Fly Ready does not collect, transmit, or store your personal
+          data on any server, there is no remote copy of your data for the
+          developer to access, correct, export, or delete on your behalf. All
+          Fly Ready data remains under your direct control on your own device:
+        </p>
+        <ul>
+          <li>
+            You can view, edit, or delete individual trips and documents at any
+            time within the app.
+          </li>
+          <li>
+            You can delete all local Fly Ready data at once from Settings.
+          </li>
+          <li>
+            You can uninstall the app at any time to remove its app-private
+            data.
+          </li>
+        </ul>
+        <p>
+          If you have questions about how Fly Ready handles data, or requests
+          related to applicable privacy laws (such as the EU General Data
+          Protection Regulation or other regional privacy laws), contact the
+          developer using the email address below.
+        </p>
+      </section>
+
+      <section id="security" aria-labelledby="security-title">
+        <h2 id="security-title">Security</h2>
+        <p>
+          Fly Ready stores your data using standard Android app-private storage,
+          which is sandboxed by the operating system and not ordinarily
+          accessible to other apps, except when you explicitly choose to open a
+          stored document in another app. Because Fly Ready has no backend and
+          does not transmit your data over the network, there is no server-side
+          transmission or storage to secure. As with any device, the overall
+          security of locally stored data also depends on your device's own
+          security settings (such as screen lock and OS updates).
+        </p>
+      </section>
+
+      <section id="changes" aria-labelledby="changes-title">
+        <h2 id="changes-title">Changes to this policy</h2>
+        <p>
+          If this privacy policy changes, the "Last updated" date at the top of
+          this page will be revised to reflect the change. Material changes will
+          be reflected in the app's release notes where practical. Continued use
+          of Fly Ready after a change to this policy means you accept the
+          updated policy.
+        </p>
+      </section>
+
+      <section id="contact" aria-labelledby="contact-title">
+        <h2 id="contact-title">Contact</h2>
+        <p>
+          Questions, concerns, or requests regarding this privacy policy or Fly
+          Ready's data practices can be sent to:
+        </p>
+        <p>
+          Yurii Bohdan
+          <br />
+          <a href={`mailto:${contactEmail}`}>{contactEmail}</a>
+        </p>
+        <p>
+          For general app help, see the{" "}
+          <a href={routes.flyReadySupport}>{flyReady.name} support page</a>.
+        </p>
+      </section>
+
+      <p class="small muted">{flyReady.independenceNotice}</p>
     </article>
   </div>
 </BaseLayout>
+
+<style>
+  .legal {
+    max-width: var(--measure);
+  }
+
+  .legal > * + *,
+  .legal section > * + * {
+    margin-top: var(--space-4);
+  }
+
+  .legal > section,
+  .legal > nav {
+    margin-top: var(--space-7);
+  }
+
+  .legal h2 {
+    scroll-margin-top: var(--space-5);
+  }
+
+  .legal ul,
+  .legal ol {
+    padding-left: var(--space-5);
+  }
+
+  .legal li + li {
+    margin-top: var(--space-2);
+  }
+
+  .legal__toc-title {
+    font-size: var(--font-size-md);
+  }
+
+  .legal__toc ol {
+    margin-top: var(--space-3);
+  }
+
+  .legal__toc li + li {
+    margin-top: 0;
+  }
+
+  .legal__toc a {
+    display: inline-flex;
+    align-items: center;
+    min-height: var(--tap-target);
+  }
+</style>

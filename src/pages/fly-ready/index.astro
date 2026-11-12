@@ -21,6 +21,7 @@ const benefits = [
 // Released capabilities only. Do not list features that are still in development.
 const capabilities = [
   "Add flights manually",
+  "Import ticket details: choose a supported PDF, or share one to Fly Ready from another Android app, then review the detected flight before saving",
   "Check-in window timing",
   "Local check-in and travel-day reminders",
   "Offline storage for boarding passes and travel documents",
@@ -28,6 +29,24 @@ const capabilities = [
   "Open the official airline app or website",
   "Edit trips, including arrival date, time, time zone, and flight duration",
   "Available in multiple languages",
+];
+
+const shots = [
+  {
+    src: "/images/fly-ready/screenshots/trip-detail.webp",
+    caption: "Stay ahead of check-in",
+    alt: "Trip list with a Ryanair flight from Madrid to Rome and a note that check-in opens in 2 hours.",
+  },
+  {
+    src: "/images/fly-ready/screenshots/documents.webp",
+    caption: "Keep travel documents offline",
+    alt: "Travel documents screen with a saved PDF marked available offline, above a short preparation checklist.",
+  },
+  {
+    src: "/images/fly-ready/screenshots/checklist.webp",
+    caption: "Prepare with airline checklists",
+    alt: "Ryanair preparation checklist with two of five items ticked.",
+  },
 ];
 
 const faqs = [
@@ -140,14 +159,26 @@ const faqs = [
   <section class="section section--surface" aria-labelledby="screenshots-title">
     <div class="container">
       <div class="section__header">
-        <h2 id="screenshots-title">Screenshots</h2>
-        <p class="muted">App screenshots will be added here.</p>
+        <h2 id="screenshots-title">Inside the app</h2>
       </div>
-      <div class="screenshots" aria-hidden="true">
-        <div class="screenshots__frame"></div>
-        <div class="screenshots__frame"></div>
-        <div class="screenshots__frame"></div>
-      </div>
+      <ul class="screenshots">
+        {shots.map((shot) => (
+          <li class="screenshots__item">
+            <figure>
+              <img
+                class="screenshot"
+                src={shot.src}
+                alt={shot.alt}
+                width="648"
+                height="1440"
+                loading="lazy"
+                decoding="async"
+              />
+              <figcaption>{shot.caption}</figcaption>
+            </figure>
+          </li>
+        ))}
+      </ul>
     </div>
   </section>
 
@@ -221,17 +252,42 @@ const faqs = [
   }
 
   .screenshots {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    display: flex;
     gap: var(--space-4);
-    max-width: 36rem;
+    padding: 0 var(--container-padding) var(--space-3);
+    margin-inline: calc(-1 * var(--container-padding));
+    list-style: none;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: var(--container-padding);
   }
 
-  .screenshots__frame {
-    aspect-ratio: 9 / 19.5;
-    border: 2px dashed var(--color-border-strong);
-    border-radius: var(--radius-lg);
-    background: var(--color-bg);
+  .screenshots__item {
+    flex: 0 0 72%;
+    max-width: 18rem;
+    scroll-snap-align: start;
+  }
+
+  .screenshots figcaption {
+    margin-top: var(--space-3);
+    color: var(--color-heading);
+    font-weight: var(--font-weight-semibold);
+  }
+
+  @media (min-width: 48rem) {
+    .screenshots {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: var(--space-5);
+      padding: 0;
+      margin-inline: 0;
+      overflow: visible;
+      max-width: 60rem;
+    }
+
+    .screenshots__item {
+      max-width: none;
+    }
   }
 
   .faq {

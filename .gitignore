@@ -9,7 +9,6 @@ node_modules/
 
 # local visual-review screenshots (not site assets)
 .screenshots/
-/screenshots/
 
 # logs
 *.log
