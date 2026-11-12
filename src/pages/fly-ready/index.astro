@@ -1,0 +1,286 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import PlayStoreCta from "../../components/PlayStoreCta.astro";
+import { flyReady, routes } from "../../data/site";
+
+const benefits = [
+  {
+    title: "Know when to check in",
+    text: "Fly Ready shows when online check-in opens for your flight and reminds you in time.",
+  },
+  {
+    title: "Have documents ready",
+    text: "Your boarding passes and travel documents are on your phone, even without a connection.",
+  },
+  {
+    title: "Prepare with less stress",
+    text: "Airline-specific checklists help you avoid common low-cost-airline mistakes.",
+  },
+];
+
+// Released capabilities only. Do not list features that are still in development.
+const capabilities = [
+  "Add flights manually",
+  "Check-in window timing",
+  "Local check-in and travel-day reminders",
+  "Offline storage for boarding passes and travel documents",
+  "Preparation checklists for Ryanair and Wizz Air",
+  "Open the official airline app or website",
+  "Edit trips, including arrival date, time, time zone, and flight duration",
+  "Available in multiple languages",
+];
+
+const faqs = [
+  {
+    question: "Does Fly Ready check in for me?",
+    answer:
+      "No. Fly Ready shows when check-in opens, reminds you, and opens your airline's official app or website, where you complete check-in yourself.",
+  },
+  {
+    question: "Do I need an account?",
+    answer: "No. Fly Ready works without an account.",
+  },
+  {
+    question: "Which airlines are supported?",
+    answer:
+      "Airline-specific support, including check-in timing and preparation checklists, is currently available for Ryanair and Wizz Air.",
+  },
+];
+---
+
+<BaseLayout
+  title={`${flyReady.name} – ${flyReady.tagline}`}
+  description={flyReady.description}
+>
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="container hero__inner">
+      <img
+        class="hero__icon"
+        src="/images/fly-ready-icon-192.png"
+        alt=""
+        width="192"
+        height="192"
+      />
+      <h1 id="hero-title">{flyReady.name}</h1>
+      <p class="hero__tagline">{flyReady.tagline}</p>
+      <p class="lede">{flyReady.description}</p>
+      <PlayStoreCta />
+    </div>
+  </section>
+
+  <section class="section section--surface" aria-labelledby="benefits-title">
+    <div class="container">
+      <div class="section__header">
+        <h2 id="benefits-title">Why use {flyReady.name}</h2>
+      </div>
+      <ul class="card-grid">
+        {benefits.map((benefit) => (
+          <li class="card">
+            <h3>{benefit.title}</h3>
+            <p>{benefit.text}</p>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="capabilities-title">
+    <div class="container">
+      <div class="section__header">
+        <h2 id="capabilities-title">What's in the app</h2>
+      </div>
+      <ul class="capabilities">
+        {capabilities.map((item) => (
+          <li>{item}</li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section
+    class="section section--surface"
+    aria-labelledby="airline-flow-title"
+  >
+    <div class="container stack">
+      <h2 id="airline-flow-title">Check-in stays with your airline</h2>
+      <div class="prose">
+        <p>
+          {flyReady.name} tells you when check-in opens and takes you to the
+          official airline app or website. You check in there, directly with
+          your airline.
+        </p>
+        <p class="muted">
+          {flyReady.name} is not an airline or a booking service. It does not
+          check in for you, does not generate boarding passes, and does not
+          store your airline login details.
+        </p>
+      </div>
+      <p class="notice small">{flyReady.independenceNotice}</p>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="privacy-title">
+    <div class="container">
+      <div class="prose">
+        <h2 id="privacy-title">Local-first by design</h2>
+        <p>
+          Your trips and documents are stored on your device. There is no
+          account to create, no {flyReady.name} backend, and no advertising or
+          analytics SDK.
+        </p>
+        <p>
+          <a href={routes.flyReadyPrivacy}>
+            Read the {flyReady.name} privacy policy
+          </a>
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--surface" aria-labelledby="screenshots-title">
+    <div class="container">
+      <div class="section__header">
+        <h2 id="screenshots-title">Screenshots</h2>
+        <p class="muted">App screenshots will be added here.</p>
+      </div>
+      <div class="screenshots" aria-hidden="true">
+        <div class="screenshots__frame"></div>
+        <div class="screenshots__frame"></div>
+        <div class="screenshots__frame"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="faq-title">
+    <div class="container">
+      <div class="section__header">
+        <h2 id="faq-title">Questions</h2>
+      </div>
+      <div class="faq">
+        {faqs.map((faq) => (
+          <details class="faq__item">
+            <summary>{faq.question}</summary>
+            <p>{faq.answer}</p>
+          </details>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section final-cta" aria-labelledby="final-cta-title">
+    <div class="container stack">
+      <h2 id="final-cta-title">Get ready for your next flight</h2>
+      <PlayStoreCta />
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .hero__inner > h1 {
+    margin-top: var(--space-5);
+  }
+
+  .hero__inner > .hero__tagline {
+    margin-top: var(--space-2);
+  }
+
+  .hero__tagline {
+    color: var(--color-primary);
+    font-size: var(--font-size-lg);
+    font-weight: var(--font-weight-semibold);
+  }
+
+  .capabilities {
+    display: grid;
+    gap: var(--space-3) var(--space-6);
+    max-width: 56rem;
+    padding: 0;
+    list-style: none;
+  }
+
+  @media (min-width: 48rem) {
+    .capabilities {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  .capabilities li {
+    position: relative;
+    padding-left: var(--space-5);
+  }
+
+  .capabilities li::before {
+    content: "";
+    position: absolute;
+    top: 0.6em;
+    left: 0;
+    width: 0.5rem;
+    height: 0.5rem;
+    border-radius: 50%;
+    background: var(--color-accent);
+  }
+
+  .screenshots {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--space-4);
+    max-width: 36rem;
+  }
+
+  .screenshots__frame {
+    aspect-ratio: 9 / 19.5;
+    border: 2px dashed var(--color-border-strong);
+    border-radius: var(--radius-lg);
+    background: var(--color-bg);
+  }
+
+  .faq {
+    max-width: var(--measure);
+    border-top: var(--border-width) solid var(--color-border);
+  }
+
+  .faq__item {
+    border-bottom: var(--border-width) solid var(--color-border);
+  }
+
+  .faq__item summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-4);
+    min-height: var(--tap-target);
+    padding-block: var(--space-4);
+    color: var(--color-heading);
+    font-weight: var(--font-weight-semibold);
+    cursor: pointer;
+    list-style: none;
+  }
+
+  .faq__item summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .faq__item summary::after {
+    content: "+";
+    content: "+" / "";
+    flex-shrink: 0;
+    color: var(--color-accent);
+    font-size: 1.5rem;
+    font-weight: var(--font-weight-regular);
+    line-height: 1;
+  }
+
+  .faq__item[open] summary::after {
+    content: "–";
+    content: "–" / "";
+  }
+
+  .faq__item p {
+    padding-bottom: var(--space-4);
+    color: var(--color-text-muted);
+  }
+
+  .final-cta {
+    background: var(--color-primary-soft);
+  }
+</style>

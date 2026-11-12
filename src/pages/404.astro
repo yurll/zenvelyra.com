@@ -1,0 +1,41 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { flyReady, routes, site } from "../data/site";
+---
+
+<BaseLayout
+  title={`Page not found – ${site.name}`}
+  description="The page you were looking for could not be found."
+  noindex
+>
+  <div class="container section">
+    <div class="prose">
+      <h1>Page not found</h1>
+      <p class="lede">
+        The page you were looking for doesn't exist or may have moved.
+      </p>
+      <ul class="not-found__links">
+        <li>
+          <a href={routes.home}>Go to the {site.name} homepage</a>
+        </li>
+        <li>
+          <a href={routes.flyReady}>Learn about {flyReady.name}</a>
+        </li>
+      </ul>
+    </div>
+  </div>
+</BaseLayout>
+
+<style>
+  .not-found__links {
+    padding: 0;
+    list-style: none;
+  }
+
+  .not-found__links a {
+    display: inline-flex;
+    align-items: center;
+    min-height: var(--tap-target);
+    font-weight: var(--font-weight-semibold);
+  }
+</style>

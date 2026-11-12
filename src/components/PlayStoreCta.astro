@@ -1,0 +1,48 @@
+---
+import { flyReady } from "../data/site";
+
+interface Props {
+  variant?: "primary" | "secondary";
+  /** Optional short line shown under the button(s). */
+  note?: string;
+}
+
+const { variant = "primary", note } = Astro.props;
+---
+
+<div class="store-cta">
+  <div class="store-cta__actions">
+    <a
+      class:list={["button", `button--${variant}`]}
+      href={flyReady.googlePlayUrl}
+    >
+      Get {flyReady.name} on Google Play
+    </a>
+    {flyReady.appStoreUrl && (
+      <a class="button button--secondary" href={flyReady.appStoreUrl}>
+        Get {flyReady.name} on the App Store
+      </a>
+    )}
+  </div>
+  {note && <p class="store-cta__note">{note}</p>}
+</div>
+
+<style>
+  .store-cta__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-3);
+  }
+
+  .store-cta__note {
+    margin-top: var(--space-3);
+    color: var(--color-text-muted);
+    font-size: var(--font-size-sm);
+  }
+
+  @media (max-width: 29.99rem) {
+    .store-cta__actions > .button {
+      width: 100%;
+    }
+  }
+</style>

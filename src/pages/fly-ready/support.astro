@@ -1,0 +1,51 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import PlayStoreCta from "../../components/PlayStoreCta.astro";
+import { flyReady, routes, site } from "../../data/site";
+---
+
+<BaseLayout
+  title={`${flyReady.name} support`}
+  description={`Get help with the ${flyReady.name} app.`}
+>
+  <div class="container section stack-lg">
+    <section class="prose" aria-labelledby="support-title">
+      <h1 id="support-title">{flyReady.name} support</h1>
+      <p class="lede">
+        Email us at
+        <a href={`mailto:${flyReady.supportEmail}`}>{flyReady.supportEmail}</a>
+      </p>
+      <p class="muted">
+        For check-in, boarding passes, or booking changes, please contact your
+        airline directly. {flyReady.name} cannot access or change your booking.
+      </p>
+      <p class="muted">
+        General questions about {site.name}:
+        <a href={`mailto:${site.generalEmail}`}>{site.generalEmail}</a>
+      </p>
+    </section>
+
+    <section aria-labelledby="faq-title">
+      <h2 id="faq-title">Common questions</h2>
+      <p>
+        See the questions on the
+        <a href={`${routes.flyReady}#faq-title`}>{flyReady.name} page</a>.
+      </p>
+    </section>
+
+    <section class="stack" aria-labelledby="get-app-title">
+      <h2 id="get-app-title">Get the app</h2>
+      <PlayStoreCta variant="secondary" />
+    </section>
+  </div>
+</BaseLayout>
+
+<style>
+  .stack-lg > * + * {
+    margin-top: var(--space-7);
+  }
+
+  .stack-lg h2 + p {
+    margin-top: var(--space-4);
+  }
+</style>

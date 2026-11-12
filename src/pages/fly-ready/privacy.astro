@@ -1,0 +1,29 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import { flyReady } from "../../data/site";
+---
+
+<BaseLayout
+  title={`${flyReady.name} privacy policy`}
+  description={`Privacy policy for the ${flyReady.name} app.`}
+>
+  <div class="container section">
+    <article class="prose">
+      <h1>{flyReady.name} privacy policy</h1>
+
+      <div class="placeholder" role="note">
+        <p>
+          <strong>Pending migration.</strong> The existing published
+          {flyReady.name} privacy policy is being moved to this page and
+          reviewed. Until that is complete, this page does not contain the
+          policy text.
+        </p>
+      </div>
+
+      <p>
+        Questions about privacy in {flyReady.name}:
+        <a href={`mailto:${flyReady.supportEmail}`}>{flyReady.supportEmail}</a>
+      </p>
+    </article>
+  </div>
+</BaseLayout>

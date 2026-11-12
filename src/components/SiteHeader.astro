@@ -1,0 +1,100 @@
+---
+import { primaryNav, routes, site } from "../data/site";
+
+const currentPath = Astro.url.pathname;
+const isHome = currentPath === routes.home;
+---
+
+<header class="site-header">
+  <div class="container site-header__inner">
+    <a
+      class="site-header__brand"
+      href={routes.home}
+      aria-current={isHome ? "page" : undefined}
+    >
+      {site.name}
+    </a>
+    <nav class="site-header__nav" aria-label="Primary">
+      <ul>
+        {primaryNav.map((item) => (
+          <li>
+            <a
+              href={item.href}
+              aria-current={currentPath === item.href ? "page" : undefined}
+            >
+              {item.label}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<style>
+  .site-header {
+    background: var(--color-surface);
+    border-bottom: var(--border-width) solid var(--color-border);
+  }
+
+  .site-header__inner {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-2) var(--space-4);
+    min-height: 4rem;
+    padding-block: var(--space-2);
+  }
+
+  .site-header__brand {
+    display: inline-flex;
+    align-items: center;
+    min-height: var(--tap-target);
+    color: var(--color-primary);
+    font-size: var(--font-size-md);
+    font-weight: var(--font-weight-bold);
+    letter-spacing: 0.01em;
+    text-decoration: none;
+  }
+
+  .site-header__brand:hover {
+    color: var(--color-primary-hover);
+  }
+
+  .site-header__nav {
+    margin-inline-end: calc(-1 * var(--space-3));
+  }
+
+  .site-header__nav ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-1);
+    padding: 0;
+    list-style: none;
+  }
+
+  .site-header__nav a {
+    display: inline-flex;
+    align-items: center;
+    min-height: var(--tap-target);
+    padding-inline: var(--space-3);
+    border-radius: var(--radius-sm);
+    color: var(--color-text);
+    font-weight: var(--font-weight-medium);
+    text-decoration: none;
+  }
+
+  .site-header__nav a:hover {
+    color: var(--color-primary);
+    background: var(--color-primary-soft);
+  }
+
+  .site-header__nav a[aria-current="page"] {
+    color: var(--color-primary);
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+    text-decoration-color: var(--color-accent);
+    text-underline-offset: 0.45em;
+  }
+</style>

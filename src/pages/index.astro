@@ -1,0 +1,97 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import PlayStoreCta from "../components/PlayStoreCta.astro";
+import { flyReady, routes, site } from "../data/site";
+
+const benefits = [
+  {
+    title: "Check-in timing",
+    text: "See when online check-in opens and get a reminder on your phone.",
+  },
+  {
+    title: "Documents offline",
+    text: "Keep the boarding passes and travel documents your airline gives you, available without a connection.",
+  },
+  {
+    title: "Airline checklists",
+    text: "Preparation checklists for Ryanair and Wizz Air that help you avoid common low-cost-airline mistakes.",
+  },
+];
+---
+
+<BaseLayout
+  title={`${site.name} – Makers of ${flyReady.name}`}
+  description={site.description}
+>
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="container hero__layout">
+      <div class="hero__inner">
+        <img
+          class="hero__icon"
+          src="/images/fly-ready-icon-192.png"
+          alt=""
+          width="192"
+          height="192"
+        />
+        <p class="eyebrow">
+          {flyReady.name}, by {site.name}
+        </p>
+        <h1 id="hero-title">Be ready for your low-cost flight.</h1>
+        <p class="lede">{flyReady.description}</p>
+        <div class="hero__actions">
+          <PlayStoreCta />
+          <a class="link-arrow" href={routes.flyReady}>
+            <span class="link-arrow__label">
+              Learn more about {flyReady.name}
+            </span>
+            <span class="link-arrow__icon" aria-hidden="true">
+              →
+            </span>
+          </a>
+        </div>
+      </div>
+      <div
+        class="hero__media hero__media--placeholder"
+        aria-hidden="true"
+      ></div>
+    </div>
+  </section>
+
+  <section class="section section--surface" aria-labelledby="benefits-title">
+    <div class="container">
+      <div class="section__header">
+        <h2 id="benefits-title">What {flyReady.name} helps with</h2>
+      </div>
+      <ul class="card-grid">
+        {benefits.map((benefit) => (
+          <li class="card">
+            <h3>{benefit.title}</h3>
+            <p>{benefit.text}</p>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="brand-title">
+    <div class="container">
+      <div class="prose">
+        <h2 id="brand-title">Made by {site.name}</h2>
+        <p class="muted">
+          {site.name} makes calm, practical software for everyday situations.
+          {flyReady.name} is our first app. It works on your phone without an
+          account, and sends you to your airline's own app or website for
+          anything official.
+        </p>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  @media (min-width: 48rem) {
+    .hero h1 {
+      max-width: 18ch;
+    }
+  }
+</style>
