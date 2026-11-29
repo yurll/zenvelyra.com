@@ -10,7 +10,7 @@ export const flyReady = {
   name: "Fly Ready",
   tagline: "Calm preparation for low-cost flights",
   description:
-    "Fly Ready helps European low-cost-airline passengers keep flight details, check-in timing, reminders, and travel documents in one place on their phone.",
+    "Fly Ready helps European low-cost-airline passengers keep flight details, check-in timing, reminders, and checklists in one place on their phone.",
   androidPackage: "com.zenvelyra.flyready",
   googlePlayUrl:
     "https://play.google.com/store/apps/details?id=com.zenvelyra.flyready",
