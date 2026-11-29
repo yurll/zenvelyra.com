@@ -14,8 +14,8 @@ export const flyReady = {
   androidPackage: "com.zenvelyra.flyready",
   googlePlayUrl:
     "https://play.google.com/store/apps/details?id=com.zenvelyra.flyready",
-  // Set once the App Store listing is public; CTAs only render store links that exist.
-  appStoreUrl: null as string | null,
+  // Public App Store listing ("Fly Ready: Flight Prep"). CTAs only render store links that exist (set to null to hide).
+  appStoreUrl: "https://apps.apple.com/app/id6838927153" as string | null,
   supportEmail: "support+flyready@zenvelyra.com",
   independenceNotice:
     "Fly Ready is an independent app. It is not affiliated with, endorsed by, or operated by any airline.",
