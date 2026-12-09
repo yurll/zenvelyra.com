@@ -119,9 +119,9 @@ const contactEmail = flyReady.supportEmail;
           can work. That information stays under your control on your device and
           is not sent to the developer. The sections below also explain the few
           cases in which other parties handle information outside Fly Ready:
-          Google Play on Android (update checks), Apple (iOS backups made
-          before version 1.3.0), your device's operating system, an airline's
-          own app or website, and your email provider.
+          Google Play on Android (update checks), Apple (iOS backups made before
+          version 1.3.0), your device's operating system, an airline's own app
+          or website, and your email provider.
         </p>
       </section>
 
@@ -138,7 +138,8 @@ const contactEmail = flyReady.supportEmail;
         <ul>
           <li>
             Flight details you enter manually or confirm after a ticket import
-            (airline, route, departure date/time, time zone, flight number)
+            (airline, route, departure and arrival date/time, time zones, and
+            the flight number if you add one)
           </li>
           <li>Booking references you choose to enter</li>
           <li>Whether you purchased a seat for a flight</li>
@@ -171,8 +172,8 @@ const contactEmail = flyReady.supportEmail;
       >
         <h2 id="smart-ticket-import-title">Smart Ticket Import</h2>
         <p>
-          When you choose a ticket or itinerary for import (a PDF, or a photo
-          or screenshot of one), Fly Ready reads it locally on your device to
+          When you choose a ticket or itinerary for import (a PDF, or a photo or
+          screenshot of one), Fly Ready reads it locally on your device to
           extract flight information. Text in photos, screenshots and scanned
           PDFs is read by on-device text recognition: Google ML Kit on Android
           (its model is built into the app, so it works offline) and Apple
@@ -223,26 +224,26 @@ const contactEmail = flyReady.supportEmail;
             for notification permission only when you turn reminders on. They
             are local notifications scheduled and delivered by iOS on your
             device; Fly Ready does not use a push-notification server. A
-            reminder shows the airline and route (for example "Ryanair DUB
-            -&gt; STN"), but not the flight number or your booking reference.
-            Like any notification, it may appear on your lock
-            screen according to your iOS settings. If you decline permission or
-            later turn it off in iOS Settings, reminders are not shown and the
-            rest of the app continues to work.
+            reminder shows the airline and route (for example "Ryanair DUB -&gt;
+            STN"), but not the flight number or your booking reference. Like any
+            notification, it may appear on your lock screen according to your
+            iOS settings. If you decline permission or later turn it off in iOS
+            Settings, reminders are not shown and the rest of the app continues
+            to work.
           </li>
         </ul>
         <h3>Files</h3>
         <ul>
           <li>
-            <strong>Android</strong> — if you choose to import a ticket, boarding
-            pass or travel document, Fly Ready lets you select a PDF or a photo
-            (JPEG, PNG or WebP) using Android's system file picker, and can read
-            only the file you select. Fly Ready also accepts a single file that
-            you send to it with "Share" or "Open with". It copies only a file
-            you save with a trip into app-private storage. Fly Ready asks for no
-            photo or media permission. When you explicitly choose to open a
-            stored document in another app, Android may grant that selected app
-            temporary access to the document.
+            <strong>Android</strong> — if you choose to import a ticket,
+            boarding pass or travel document, Fly Ready lets you select a PDF or
+            a photo (JPEG, PNG or WebP) using Android's system file picker, and
+            can read only the file you select. Fly Ready also accepts a single
+            file that you send to it with "Share" or "Open with". It copies only
+            a file you save with a trip into app-private storage. Fly Ready asks
+            for no photo or media permission. When you explicitly choose to open
+            a stored document in another app, Android may grant that selected
+            app temporary access to the document.
           </li>
           <li>
             <strong>iOS</strong> — you pick a PDF or photo with the iOS system
@@ -304,14 +305,14 @@ const contactEmail = flyReady.supportEmail;
             and by Delete all local data.
           </li>
           <li>
-            <strong>Backups.</strong> Like the Android app, the iOS app keeps its
-            data out of backups. The trip database and its side files are excluded from iCloud
-            Backup and from backups of your device made to a computer, and so
-            are the travel document files. Copies in backups made before version
-            1.3.0 can still hold old trips until those backups are deleted.
-            Apple, not the developer, operates iCloud and controls those
-            backups; the developer cannot access, change or delete them. To
-            manage or delete your backups, see{" "}
+            <strong>Backups.</strong> Like the Android app, the iOS app keeps
+            its data out of backups. The trip database and its side files are
+            excluded from iCloud Backup and from backups of your device made to
+            a computer, and so are the travel document files. Copies in backups
+            made before version 1.3.0 can still hold old trips until those
+            backups are deleted. Apple, not the developer, operates iCloud and
+            controls those backups; the developer cannot access, change or
+            delete them. To manage or delete your backups, see{" "}
             <a
               href="https://support.apple.com/en-euro/guide/iphone/iph3ecf67d29/ios"
               rel="noopener noreferrer"
@@ -323,11 +324,11 @@ const contactEmail = flyReady.supportEmail;
           <li>
             <strong>Deleting data.</strong> In{" "}
             <strong>Settings → Local data → Delete all local data</strong>, Fly
-            Ready removes all trips and checklist progress on the device,
-            cancels pending Fly Ready reminders, removes delivered Fly Ready
-            notifications, and turns reminders back off. Your chosen app
-            language is kept, because it is a display setting. You will be told
-            if deletion fails, and you can retry. This cannot be undone.
+            Ready removes all trips, checklist progress and stored documents on
+            the device, cancels pending Fly Ready reminders, removes delivered
+            Fly Ready notifications, and turns reminders back off. Your chosen
+            app language is kept, because it is a display setting. You will be
+            told if deletion fails, and you can retry. This cannot be undone.
           </li>
           <li>
             <strong>Limits of deletion.</strong> Deleting data in the app cannot
@@ -400,8 +401,9 @@ const contactEmail = flyReady.supportEmail;
           installed, may open its Google Play listing). Fly Ready does not add
           your booking reference, name, or other trip details to the address it
           opens. If you want to use your booking reference there, you enter it
-          yourself; on iOS, Fly Ready offers a button that copies it to your
-          clipboard, which other apps may be able to read while it is there.
+          yourself; on both Android and iOS, Fly Ready offers a button that
+          copies it to your clipboard, which other apps may be able to read
+          while it is there.
         </p>
         <p>
           The same applies to other links, such as the official-source links in
@@ -479,8 +481,7 @@ const contactEmail = flyReady.supportEmail;
           (you can ask the developer to delete them) and{" "}
           <a href="#play-updates">Google Play update checks</a> (handled by
           Google) and the iOS backup information above (handled by Apple). In
-          the app and on
-          your device:
+          the app and on your device:
         </p>
         <ul>
           <li>
