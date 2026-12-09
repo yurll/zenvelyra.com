@@ -53,8 +53,8 @@ const contactEmail = flyReady.supportEmail;
             checklist progress to the developer. They are processed and stored
             on your device, and so are the travel documents you import. Other
             parties handle some information outside the app, as described below:
-            Google Play (Android update checks), Apple (backups, if you use
-            them), and your email provider if you contact support.
+            Google Play (Android update checks), Apple (iOS backups made before
+            version 1.3.0), and your email provider if you contact support.
           </li>
           <li>
             Fly Ready does not use advertising SDKs, analytics SDKs, or
@@ -63,7 +63,7 @@ const contactEmail = flyReady.supportEmail;
           <li>Fly Ready never collects your airline login credentials.</li>
           <li>
             You can delete all local app data from Settings. On iOS, this does
-            not remove copies in device or iCloud backups (see{" "}
+            not remove copies in backups made before version 1.3.0 (see{" "}
             <a href="#storage-and-deletion">
               Data storage, backup, and deletion
             </a>
@@ -119,9 +119,9 @@ const contactEmail = flyReady.supportEmail;
           can work. That information stays under your control on your device and
           is not sent to the developer. The sections below also explain the few
           cases in which other parties handle information outside Fly Ready:
-          Google Play on Android (update checks), Apple (backups), your device's
-          operating system, an airline's own app or website, and your email
-          provider.
+          Google Play on Android (update checks), Apple (iOS backups made
+          before version 1.3.0), your device's operating system, an airline's
+          own app or website, and your email provider.
         </p>
       </section>
 
@@ -304,12 +304,14 @@ const contactEmail = flyReady.supportEmail;
             and by Delete all local data.
           </li>
           <li>
-            <strong>Backups.</strong> Fly Ready does not turn off standard iOS
-            backup. Depending on your settings, Fly Ready's data may therefore
-            be included in an encrypted or unencrypted backup of your device
-            made to a computer, and in iCloud Backup. Apple, not the developer,
-            operates iCloud and controls those backups; the developer cannot
-            access, change or delete them. To manage or delete your backups, see{" "}
+            <strong>Backups.</strong> Like the Android app, the iOS app keeps its
+            data out of backups. The trip database and its side files are excluded from iCloud
+            Backup and from backups of your device made to a computer, and so
+            are the travel document files. Copies in backups made before version
+            1.3.0 can still hold old trips until those backups are deleted.
+            Apple, not the developer, operates iCloud and controls those
+            backups; the developer cannot access, change or delete them. To
+            manage or delete your backups, see{" "}
             <a
               href="https://support.apple.com/en-euro/guide/iphone/iph3ecf67d29/ios"
               rel="noopener noreferrer"
@@ -329,15 +331,16 @@ const contactEmail = flyReady.supportEmail;
           </li>
           <li>
             <strong>Limits of deletion.</strong> Deleting data in the app cannot
-            remove copies that already exist in a device or iCloud backup. If
-            you restore your device from an older backup, trips you deleted
-            since that backup may come back, and you can delete them again. To
+            remove copies that already exist in a backup made before version
+            1.3.0. If you restore your device from such a backup, trips you
+            deleted since then may come back, and you can delete them again. To
             remove backup copies, manage your backups as described in Apple's
             guide above.
           </li>
           <li>
-            Deleting the app removes its on-device data. Copies in existing
-            backups remain until those backups are deleted or replaced.
+            Deleting the app removes its on-device data. Copies in backups made
+            before version 1.3.0 remain until those backups are deleted or
+            replaced.
           </li>
         </ul>
         <h3>Retention</h3>
@@ -346,8 +349,8 @@ const contactEmail = flyReady.supportEmail;
           there is none for the developer to retain or delete. The app keeps it
           on your device until you delete it, as described above. Other parties
           keep information under their own rules: Google Play update processing
-          (see <a href="#play-updates">Google Play update checks</a>), Apple
-          backups (see above), and support emails (see{" "}
+          (see <a href="#play-updates">Google Play update checks</a>), older
+          Apple backups (see above), and support emails (see{" "}
           <a href="#support-emails">Support emails</a>).
         </p>
       </section>
@@ -474,8 +477,9 @@ const contactEmail = flyReady.supportEmail;
           travel data remains under your direct control on your own device. For
           other information, see <a href="#support-emails">Support emails</a>{" "}
           (you can ask the developer to delete them) and{" "}
-          <a href="#play-updates">Google Play update checks</a> and the backup
-          information above (handled by Google and Apple). In the app and on
+          <a href="#play-updates">Google Play update checks</a> (handled by
+          Google) and the iOS backup information above (handled by Apple). In
+          the app and on
           your device:
         </p>
         <ul>
@@ -485,7 +489,8 @@ const contactEmail = flyReady.supportEmail;
           </li>
           <li>
             You can delete all local Fly Ready data at once from Settings. On
-            iOS, backups are handled separately, as explained above.
+            iOS, backups made before version 1.3.0 are handled separately, as
+            explained above.
           </li>
           <li>
             You can turn reminders off in the app, or change notification
