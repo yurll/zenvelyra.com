@@ -171,22 +171,36 @@ const contactEmail = flyReady.supportEmail;
       >
         <h2 id="smart-ticket-import-title">Smart Ticket Import</h2>
         <p>
-          When you choose a PDF ticket or itinerary for import, Fly Ready
-          processes the file locally on your device to extract flight
-          information. The PDF and extracted text are not uploaded to Fly Ready
-          or to a backend service. Extracted flight information is saved locally
-          only after you review and save the trip.
+          When you choose a ticket or itinerary for import (a PDF, or a photo
+          or screenshot of one), Fly Ready reads it locally on your device to
+          extract flight information. Text in photos, screenshots and scanned
+          PDFs is read by on-device text recognition: Google ML Kit on Android
+          (its model is built into the app, so it works offline) and Apple
+          Vision on iOS. The file and the extracted text are not uploaded to Fly
+          Ready, to a backend service, or to Google or Apple. The Android app
+          has no internet permission. Extracted flight information is saved
+          locally only after you review and save the trip.
         </p>
         <ul>
           <li>
-            <strong>iOS:</strong> the PDF you select is read from where it is
-            and is not copied into the app or kept as a travel document. Only
-            the trip details you review and save are stored.
+            <strong>iOS:</strong> you can pick a file with the iOS file picker,
+            pick a photo with the iOS photo picker, or open a file in Fly Ready
+            from another app ("Open with"). Fly Ready reads a temporary copy in
+            the app's private cache. It keeps only the latest one, and clears it
+            when you delete all local data.
           </li>
           <li>
-            <strong>Android:</strong> the source PDF is not automatically stored
-            as a travel document. Storing a document in the app is a separate
-            action that you choose (see Permissions below).
+            <strong>Android:</strong> you can pick a file with Android's system
+            file picker, or send a file to Fly Ready with "Share" or "Open
+            with". A file sent that way is copied into the app's private cache
+            first. Fly Ready keeps only the latest one, and clears it when you
+            delete all local data.
+          </li>
+          <li>
+            <strong>Both apps:</strong> the ticket file is saved as a travel
+            document only if the switch "Save ticket PDF with this trip" (or
+            "Save ticket image with this trip") is on when you save the trip. It
+            is on by default, and you can turn it off.
           </li>
         </ul>
       </section>
@@ -217,19 +231,25 @@ const contactEmail = flyReady.supportEmail;
         <h3>Files</h3>
         <ul>
           <li>
-            <strong>Android</strong> — if you choose to import a boarding pass
-            or travel document, Fly Ready lets you select a file using Android's
-            system file picker and copies only the selected file into
-            app-private storage. When you explicitly choose to open a stored
-            document in another app, Android may grant that selected app
+            <strong>Android</strong> — if you choose to import a ticket, boarding
+            pass or travel document, Fly Ready lets you select a PDF or a photo
+            (JPEG, PNG or WebP) using Android's system file picker, and can read
+            only the file you select. Fly Ready also accepts a single file that
+            you send to it with "Share" or "Open with". It copies only a file
+            you save with a trip into app-private storage. Fly Ready asks for no
+            photo or media permission. When you explicitly choose to open a
+            stored document in another app, Android may grant that selected app
             temporary access to the document.
           </li>
           <li>
-            <strong>iOS</strong> — when you choose a PDF for Smart Ticket
-            Import, you pick it with the iOS system file picker, and Fly Ready
-            can read only the file you select, only while importing. The app
-            does not request access to your whole file system or photo library,
-            and it has no permanent boarding-pass or travel-document storage.
+            <strong>iOS</strong> — you pick a PDF or photo with the iOS system
+            file picker, or a photo with the iOS photo picker (PhotosPicker).
+            Fly Ready sees only the file or photo you select, and only while
+            importing. It does not request access to your whole file system or
+            photo library, and it does not ask for photo library permission. If
+            you open a file in Fly Ready with "Open with", iOS gives the app a
+            copy of that one file. A document you save with a trip is copied
+            into the app's own storage.
           </li>
         </ul>
         <p>
