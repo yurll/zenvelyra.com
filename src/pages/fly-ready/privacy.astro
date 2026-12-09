@@ -2,9 +2,7 @@
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import { flyReady, routes } from "../../data/site";
 
-// Source: published Fly Ready policy (fly-ready-public/docs/index.html), last updated 26 November 2026.
-// DRAFT for owner review: the cross-platform (Android + iOS) revision keeps the old "Last updated" date.
-// Set it to the publication date when the revision is approved. Keep the effective date.
+// Source: published Fly Ready policy (fly-ready-public/docs/index.html). Matches the apps at version 1.3.0.
 const toc = [
   { id: "developer", label: "Developer" },
   { id: "summary", label: "Summary" },
@@ -36,7 +34,7 @@ const contactEmail = flyReady.supportEmail;
       <header>
         <h1>{flyReady.name} privacy policy</h1>
         <p class="muted small">
-          Effective date: 16 August 2026 · Last updated: 26 November 2026
+          Effective date: 16 August 2026 · Last updated: 9 December 2026
         </p>
         <p class="muted small">
           This policy covers the {flyReady.name} app on Android (Google Play)
@@ -53,10 +51,10 @@ const contactEmail = flyReady.supportEmail;
           <li>
             The app does not send your trips, booking references, reminders or
             checklist progress to the developer. They are processed and stored
-            on your device, and on Android so are imported documents. Other
+            on your device, and so are the travel documents you import. Other
             parties handle some information outside the app, as described below:
-            Google Play (Android update checks), Apple (backups, if you use
-            them), and your email provider if you contact support.
+            Google Play (Android update checks), Apple (iOS backups made before
+            version 1.3.0), and your email provider if you contact support.
           </li>
           <li>
             Fly Ready does not use advertising SDKs, analytics SDKs, or
@@ -65,7 +63,7 @@ const contactEmail = flyReady.supportEmail;
           <li>Fly Ready never collects your airline login credentials.</li>
           <li>
             You can delete all local app data from Settings. On iOS, this does
-            not remove copies in device or iCloud backups (see{" "}
+            not remove copies in backups made before version 1.3.0 (see{" "}
             <a href="#storage-and-deletion">
               Data storage, backup, and deletion
             </a>
@@ -99,10 +97,9 @@ const contactEmail = flyReady.supportEmail;
         <p>
           Fly Ready is a local-first app for Android and iOS that helps
           travelers manage flight details, check-in reminders, and pre-flight
-          checklists for low-cost airlines. The Android app can also store
-          boarding pass files and travel documents offline. The iOS app does not
-          store boarding passes or travel documents; it can read a PDF ticket
-          you select, to fill in a trip.
+          checklists for low-cost airlines. Both apps can also store boarding
+          pass files and travel documents offline, on your device. Both can read
+          a ticket you pick (a PDF, a photo or a screenshot), to fill in a trip.
         </p>
         <p>
           Fly Ready does not require an account and does not use a backend
@@ -122,9 +119,9 @@ const contactEmail = flyReady.supportEmail;
           can work. That information stays under your control on your device and
           is not sent to the developer. The sections below also explain the few
           cases in which other parties handle information outside Fly Ready:
-          Google Play on Android (update checks), Apple (backups), your device's
-          operating system, an airline's own app or website, and your email
-          provider.
+          Google Play on Android (update checks), Apple (iOS backups made before
+          version 1.3.0), your device's operating system, an airline's own app
+          or website, and your email provider.
         </p>
       </section>
 
@@ -141,7 +138,8 @@ const contactEmail = flyReady.supportEmail;
         <ul>
           <li>
             Flight details you enter manually or confirm after a ticket import
-            (airline, route, departure date/time, time zone, flight number)
+            (airline, route, departure and arrival date/time, time zones, and
+            the flight number if you add one)
           </li>
           <li>Booking references you choose to enter</li>
           <li>Whether you purchased a seat for a flight</li>
@@ -150,12 +148,10 @@ const contactEmail = flyReady.supportEmail;
             Your reminder choice and, on both platforms, your chosen app
             language
           </li>
-        </ul>
-        <p>Android only:</p>
-        <ul>
           <li>
-            Boarding passes or travel documents (PDF, JPG, PNG, or WebP files)
-            that you choose to import and store in the app
+            Boarding passes or travel documents (PDF, JPEG, PNG, or WebP files,
+            up to 20 MB each) that you choose to store in the app. On iOS, a
+            HEIC photo is saved as a JPEG.
           </li>
         </ul>
         <p>
@@ -176,22 +172,36 @@ const contactEmail = flyReady.supportEmail;
       >
         <h2 id="smart-ticket-import-title">Smart Ticket Import</h2>
         <p>
-          When you choose a PDF ticket or itinerary for import, Fly Ready
-          processes the file locally on your device to extract flight
-          information. The PDF and extracted text are not uploaded to Fly Ready
-          or to a backend service. Extracted flight information is saved locally
-          only after you review and save the trip.
+          When you choose a ticket or itinerary for import (a PDF, or a photo or
+          screenshot of one), Fly Ready reads it locally on your device to
+          extract flight information. Text in photos, screenshots and scanned
+          PDFs is read by on-device text recognition: Google ML Kit on Android
+          (its model is built into the app, so it works offline) and Apple
+          Vision on iOS. The file and the extracted text are not uploaded to Fly
+          Ready, to a backend service, or to Google or Apple. The Android app
+          has no internet permission. Extracted flight information is saved
+          locally only after you review and save the trip.
         </p>
         <ul>
           <li>
-            <strong>iOS:</strong> the PDF you select is read from where it is
-            and is not copied into the app or kept as a travel document. Only
-            the trip details you review and save are stored.
+            <strong>iOS:</strong> you can pick a file with the iOS file picker,
+            pick a photo with the iOS photo picker, or open a file in Fly Ready
+            from another app ("Open with"). Fly Ready reads a temporary copy in
+            the app's private cache. It keeps only the latest one, and clears it
+            when you delete all local data.
           </li>
           <li>
-            <strong>Android:</strong> the source PDF is not automatically stored
-            as a travel document. Storing a document in the app is a separate
-            action that you choose (see Permissions below).
+            <strong>Android:</strong> you can pick a file with Android's system
+            file picker, or send a file to Fly Ready with "Share" or "Open
+            with". A file sent that way is copied into the app's private cache
+            first. Fly Ready keeps only the latest one, and clears it when you
+            delete all local data.
+          </li>
+          <li>
+            <strong>Both apps:</strong> the ticket file is saved as a travel
+            document only if the switch "Save ticket PDF with this trip" (or
+            "Save ticket image with this trip") is on when you save the trip. It
+            is on by default, and you can turn it off.
           </li>
         </ul>
       </section>
@@ -204,7 +214,9 @@ const contactEmail = flyReady.supportEmail;
             <strong>Android (POST_NOTIFICATIONS)</strong> — used only to deliver
             local check-in and travel reminders that you configure inside the
             app. These notifications are scheduled and delivered entirely on
-            your device. If notifications are disabled, reminders will not be
+            your device. A reminder shows the airline and route (for example
+            "Ryanair DUB -&gt; STN"), but not the flight number or your booking
+            reference. If notifications are disabled, reminders will not be
             shown, but the rest of the app continues to work.
           </li>
           <li>
@@ -212,29 +224,36 @@ const contactEmail = flyReady.supportEmail;
             for notification permission only when you turn reminders on. They
             are local notifications scheduled and delivered by iOS on your
             device; Fly Ready does not use a push-notification server. A
-            reminder shows the airline name and flight number, but not your
-            booking reference. Like any notification, it may appear on your lock
-            screen according to your iOS settings. If you decline permission or
-            later turn it off in iOS Settings, reminders are not shown and the
-            rest of the app continues to work.
+            reminder shows the airline and route (for example "Ryanair DUB -&gt;
+            STN"), but not the flight number or your booking reference. Like any
+            notification, it may appear on your lock screen according to your
+            iOS settings. If you decline permission or later turn it off in iOS
+            Settings, reminders are not shown and the rest of the app continues
+            to work.
           </li>
         </ul>
         <h3>Files</h3>
         <ul>
           <li>
-            <strong>Android</strong> — if you choose to import a boarding pass
-            or travel document, Fly Ready lets you select a file using Android's
-            system file picker and copies only the selected file into
-            app-private storage. When you explicitly choose to open a stored
-            document in another app, Android may grant that selected app
-            temporary access to the document.
+            <strong>Android</strong> — if you choose to import a ticket,
+            boarding pass or travel document, Fly Ready lets you select a PDF or
+            a photo (JPEG, PNG or WebP) using Android's system file picker, and
+            can read only the file you select. Fly Ready also accepts a single
+            file that you send to it with "Share" or "Open with". It copies only
+            a file you save with a trip into app-private storage. Fly Ready asks
+            for no photo or media permission. When you explicitly choose to open
+            a stored document in another app, Android may grant that selected
+            app temporary access to the document.
           </li>
           <li>
-            <strong>iOS</strong> — when you choose a PDF for Smart Ticket
-            Import, you pick it with the iOS system file picker, and Fly Ready
-            can read only the file you select, only while importing. The app
-            does not request access to your whole file system or photo library,
-            and it has no permanent boarding-pass or travel-document storage.
+            <strong>iOS</strong> — you pick a PDF or photo with the iOS system
+            file picker, or a photo with the iOS photo picker (PhotosPicker).
+            Fly Ready sees only the file or photo you select, and only while
+            importing. It does not request access to your whole file system or
+            photo library, and it does not ask for photo library permission. If
+            you open a file in Fly Ready with "Open with", iOS gives the app a
+            copy of that one file. A document you save with a trip is copied
+            into the app's own storage.
           </li>
         </ul>
         <p>
@@ -280,12 +299,20 @@ const contactEmail = flyReady.supportEmail;
             language are stored in the app's local preferences.
           </li>
           <li>
-            <strong>Backups.</strong> Fly Ready does not turn off standard iOS
-            backup. Depending on your settings, Fly Ready's data may therefore
-            be included in an encrypted or unencrypted backup of your device
-            made to a computer, and in iCloud Backup. Apple, not the developer,
-            operates iCloud and controls those backups; the developer cannot
-            access, change or delete them. To manage or delete your backups, see{" "}
+            <strong>Travel documents.</strong> A document you choose to save is
+            copied into the app's own storage on your device (not into the Files
+            app or your photo library). It is deleted when you delete its trip,
+            and by Delete all local data.
+          </li>
+          <li>
+            <strong>Backups.</strong> Like the Android app, the iOS app keeps
+            its data out of backups. The trip database and its side files are
+            excluded from iCloud Backup and from backups of your device made to
+            a computer, and so are the travel document files. Copies in backups
+            made before version 1.3.0 can still hold old trips until those
+            backups are deleted. Apple, not the developer, operates iCloud and
+            controls those backups; the developer cannot access, change or
+            delete them. To manage or delete your backups, see{" "}
             <a
               href="https://support.apple.com/en-euro/guide/iphone/iph3ecf67d29/ios"
               rel="noopener noreferrer"
@@ -297,23 +324,24 @@ const contactEmail = flyReady.supportEmail;
           <li>
             <strong>Deleting data.</strong> In{" "}
             <strong>Settings → Local data → Delete all local data</strong>, Fly
-            Ready removes all trips and checklist progress on the device,
-            cancels pending Fly Ready reminders, removes delivered Fly Ready
-            notifications, and turns reminders back off. Your chosen app
-            language is kept, because it is a display setting. You will be told
-            if deletion fails, and you can retry. This cannot be undone.
+            Ready removes all trips, checklist progress and stored documents on
+            the device, cancels pending Fly Ready reminders, removes delivered
+            Fly Ready notifications, and turns reminders back off. Your chosen
+            app language is kept, because it is a display setting. You will be
+            told if deletion fails, and you can retry. This cannot be undone.
           </li>
           <li>
             <strong>Limits of deletion.</strong> Deleting data in the app cannot
-            remove copies that already exist in a device or iCloud backup. If
-            you restore your device from an older backup, trips you deleted
-            since that backup may come back, and you can delete them again. To
+            remove copies that already exist in a backup made before version
+            1.3.0. If you restore your device from such a backup, trips you
+            deleted since then may come back, and you can delete them again. To
             remove backup copies, manage your backups as described in Apple's
             guide above.
           </li>
           <li>
-            Deleting the app removes its on-device data. Copies in existing
-            backups remain until those backups are deleted or replaced.
+            Deleting the app removes its on-device data. Copies in backups made
+            before version 1.3.0 remain until those backups are deleted or
+            replaced.
           </li>
         </ul>
         <h3>Retention</h3>
@@ -322,8 +350,8 @@ const contactEmail = flyReady.supportEmail;
           there is none for the developer to retain or delete. The app keeps it
           on your device until you delete it, as described above. Other parties
           keep information under their own rules: Google Play update processing
-          (see <a href="#play-updates">Google Play update checks</a>), Apple
-          backups (see above), and support emails (see{" "}
+          (see <a href="#play-updates">Google Play update checks</a>), older
+          Apple backups (see above), and support emails (see{" "}
           <a href="#support-emails">Support emails</a>).
         </p>
       </section>
@@ -373,8 +401,9 @@ const contactEmail = flyReady.supportEmail;
           installed, may open its Google Play listing). Fly Ready does not add
           your booking reference, name, or other trip details to the address it
           opens. If you want to use your booking reference there, you enter it
-          yourself; on iOS, Fly Ready offers a button that copies it to your
-          clipboard, which other apps may be able to read while it is there.
+          yourself; on both Android and iOS, Fly Ready offers a button that
+          copies it to your clipboard, which other apps may be able to read
+          while it is there.
         </p>
         <p>
           The same applies to other links, such as the official-source links in
@@ -450,18 +479,19 @@ const contactEmail = flyReady.supportEmail;
           travel data remains under your direct control on your own device. For
           other information, see <a href="#support-emails">Support emails</a>{" "}
           (you can ask the developer to delete them) and{" "}
-          <a href="#play-updates">Google Play update checks</a> and the backup
-          information above (handled by Google and Apple). In the app and on
-          your device:
+          <a href="#play-updates">Google Play update checks</a> (handled by
+          Google) and the iOS backup information above (handled by Apple). In
+          the app and on your device:
         </p>
         <ul>
           <li>
-            You can view, edit, or delete individual trips at any time within
-            the app, and on Android also individual stored documents.
+            You can view, edit, or delete individual trips and individual stored
+            documents at any time within the app.
           </li>
           <li>
             You can delete all local Fly Ready data at once from Settings. On
-            iOS, backups are handled separately, as explained above.
+            iOS, backups made before version 1.3.0 are handled separately, as
+            explained above.
           </li>
           <li>
             You can turn reminders off in the app, or change notification
@@ -489,12 +519,13 @@ const contactEmail = flyReady.supportEmail;
           storage (Android app-private storage; the iOS app sandbox), which is
           isolated by the operating system and not ordinarily accessible to
           other apps. On Android, a stored document may be shared with another
-          app when you explicitly choose to open it there. Fly Ready has no
-          backend, so there is no developer server holding your data to secure.
-          As with any device, the overall security of locally stored data also
-          depends on your device's own security settings (such as screen lock,
-          OS updates, and, on iOS, how you protect your backups and Apple
-          account).
+          app when you explicitly choose to open it there. On iOS, a stored
+          document opens in the system preview, which has a share button; the
+          document leaves the app only if you use it. Fly Ready has no backend,
+          so there is no developer server holding your data to secure. As with
+          any device, the overall security of locally stored data also depends
+          on your device's own security settings (such as screen lock, OS
+          updates, and, on iOS, how you protect your backups and Apple account).
         </p>
       </section>
 
