@@ -2,9 +2,7 @@
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import { flyReady, routes } from "../../data/site";
 
-// Source: published Fly Ready policy (fly-ready-public/docs/index.html), last updated 26 November 2026.
-// DRAFT for owner review: the cross-platform (Android + iOS) revision keeps the old "Last updated" date.
-// Set it to the publication date when the revision is approved. Keep the effective date.
+// Source: published Fly Ready policy (fly-ready-public/docs/index.html). Matches the apps at version 1.3.0.
 const toc = [
   { id: "developer", label: "Developer" },
   { id: "summary", label: "Summary" },
@@ -36,7 +34,7 @@ const contactEmail = flyReady.supportEmail;
       <header>
         <h1>{flyReady.name} privacy policy</h1>
         <p class="muted small">
-          Effective date: 16 August 2026 · Last updated: 26 November 2026
+          Effective date: 16 August 2026 · Last updated: 9 December 2026
         </p>
         <p class="muted small">
           This policy covers the {flyReady.name} app on Android (Google Play)
