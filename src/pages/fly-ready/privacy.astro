@@ -51,7 +51,7 @@ const contactEmail = flyReady.supportEmail;
           <li>
             The app does not send your trips, booking references, reminders or
             checklist progress to the developer. They are processed and stored
-            on your device, and on Android so are imported documents. Other
+            on your device, and so are the travel documents you import. Other
             parties handle some information outside the app, as described below:
             Google Play (Android update checks), Apple (backups, if you use
             them), and your email provider if you contact support.
@@ -97,10 +97,9 @@ const contactEmail = flyReady.supportEmail;
         <p>
           Fly Ready is a local-first app for Android and iOS that helps
           travelers manage flight details, check-in reminders, and pre-flight
-          checklists for low-cost airlines. The Android app can also store
-          boarding pass files and travel documents offline. The iOS app does not
-          store boarding passes or travel documents; it can read a PDF ticket
-          you select, to fill in a trip.
+          checklists for low-cost airlines. Both apps can also store boarding
+          pass files and travel documents offline, on your device. Both can read
+          a ticket you pick (a PDF, a photo or a screenshot), to fill in a trip.
         </p>
         <p>
           Fly Ready does not require an account and does not use a backend
@@ -148,12 +147,10 @@ const contactEmail = flyReady.supportEmail;
             Your reminder choice and, on both platforms, your chosen app
             language
           </li>
-        </ul>
-        <p>Android only:</p>
-        <ul>
           <li>
-            Boarding passes or travel documents (PDF, JPG, PNG, or WebP files)
-            that you choose to import and store in the app
+            Boarding passes or travel documents (PDF, JPEG, PNG, or WebP files,
+            up to 20 MB each) that you choose to store in the app. On iOS, a
+            HEIC photo is saved as a JPEG.
           </li>
         </ul>
         <p>
@@ -276,6 +273,12 @@ const contactEmail = flyReady.supportEmail;
             Trips, booking references and checklist progress are stored locally
             in the app's database on your device. Your reminder choice and app
             language are stored in the app's local preferences.
+          </li>
+          <li>
+            <strong>Travel documents.</strong> A document you choose to save is
+            copied into the app's own storage on your device (not into the Files
+            app or your photo library). It is deleted when you delete its trip,
+            and by Delete all local data.
           </li>
           <li>
             <strong>Backups.</strong> Fly Ready does not turn off standard iOS
@@ -454,8 +457,8 @@ const contactEmail = flyReady.supportEmail;
         </p>
         <ul>
           <li>
-            You can view, edit, or delete individual trips at any time within
-            the app, and on Android also individual stored documents.
+            You can view, edit, or delete individual trips and individual stored
+            documents at any time within the app.
           </li>
           <li>
             You can delete all local Fly Ready data at once from Settings. On
