@@ -213,7 +213,9 @@ const contactEmail = flyReady.supportEmail;
             <strong>Android (POST_NOTIFICATIONS)</strong> — used only to deliver
             local check-in and travel reminders that you configure inside the
             app. These notifications are scheduled and delivered entirely on
-            your device. If notifications are disabled, reminders will not be
+            your device. A reminder shows the airline and route (for example
+            "Ryanair DUB -&gt; STN"), but not the flight number or your booking
+            reference. If notifications are disabled, reminders will not be
             shown, but the rest of the app continues to work.
           </li>
           <li>
@@ -221,8 +223,9 @@ const contactEmail = flyReady.supportEmail;
             for notification permission only when you turn reminders on. They
             are local notifications scheduled and delivered by iOS on your
             device; Fly Ready does not use a push-notification server. A
-            reminder shows the airline name and flight number, but not your
-            booking reference. Like any notification, it may appear on your lock
+            reminder shows the airline and route (for example "Ryanair DUB
+            -&gt; STN"), but not the flight number or your booking reference.
+            Like any notification, it may appear on your lock
             screen according to your iOS settings. If you decline permission or
             later turn it off in iOS Settings, reminders are not shown and the
             rest of the app continues to work.
